@@ -239,12 +239,16 @@ protected:
             auto* menu = CCMenu::create();
             menu->setPosition({0.0f, 0.0f});
             m_root->addChild(menu, 6);
-            auto* hit = CCMenuItemExt::createSpriteExtra(CCNode::create(), [this, pageId](CCMenuItemSpriteExtra*) {
+            auto* hitNode = CCNode::create();
+            hitNode->setContentSize({navW, navH});
+            hitNode->setAnchorPoint({0.5f, 0.5f});
+            auto* hit = CCMenuItemExt::createSpriteExtra(hitNode, [this, pageId](CCMenuItemSpriteExtra*) {
                 this->openPage(pageId, true);
             });
             hit->setContentSize({navW, navH});
             hit->setAnchorPoint({0.5f, 0.5f});
             hit->setPosition({navX + navW * 0.5f, navY - navH * 0.5f});
+            hit->updateSprite();
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS) || defined(GEODE_IS_ANDROID)
             hit->useAnimationType(MenuAnimationType::Scale);
 #endif
