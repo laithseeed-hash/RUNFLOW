@@ -117,7 +117,9 @@ CCNode* makeThemeCard(bool darkMode, float w, float h, bool selected, std::funct
     auto* item = CCMenuItemExt::createSpriteExtra(container, [onClick = std::move(onClick)](CCMenuItemSpriteExtra*) {
         if (onClick) onClick();
     });
+#ifndef GEODE_IS_IOS
     if (item) item->useAnimationType(runtime().cfg().b("hover-effects") ? MenuAnimationType::Scale : MenuAnimationType::Move);
+#endif
     return item;
 }
 
@@ -305,7 +307,9 @@ void buildCustomizePage(CCNode* page, PageHost host) {
                 settingChanged(host, true);
             });
             if (item) {
+#ifndef GEODE_IS_IOS
                 item->useAnimationType(cfg.b("hover-effects") ? MenuAnimationType::Scale : MenuAnimationType::Move);
+#endif
                 item->setPosition({sx + static_cast<float>(&a - accs.data()) * step, sy});
                 menu->addChild(item);
             }
