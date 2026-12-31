@@ -117,7 +117,7 @@ CCNode* makeThemeCard(bool darkMode, float w, float h, bool selected, std::funct
     auto* item = CCMenuItemExt::createSpriteExtra(container, [onClick = std::move(onClick)](CCMenuItemSpriteExtra*) {
         if (onClick) onClick();
     });
-#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS) || defined(GEODE_IS_ANDROID)
     if (item) item->useAnimationType(MenuAnimationType::Scale);
 #endif
     return item;
@@ -307,10 +307,10 @@ void buildCustomizePage(CCNode* page, PageHost host) {
                 settingChanged(host, true);
             });
             if (item) {
-#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
+                item->setPosition({sx + static_cast<float>(&a - accs.data()) * step, sy});
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS) || defined(GEODE_IS_ANDROID)
                 item->useAnimationType(MenuAnimationType::Scale);
 #endif
-                item->setPosition({sx + static_cast<float>(&a - accs.data()) * step, sy});
                 menu->addChild(item);
             }
         }
