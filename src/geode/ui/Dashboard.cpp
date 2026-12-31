@@ -245,7 +245,7 @@ protected:
             hit->setContentSize({navW, navH});
             hit->setAnchorPoint({0.5f, 0.5f});
             hit->setPosition({navX + navW * 0.5f, navY - navH * 0.5f});
-#ifndef GEODE_IS_IOS
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
             if (!cfg.b("hover-effects")) hit->useAnimationType(MenuAnimationType::Move);
 #endif
             menu->addChild(hit);
