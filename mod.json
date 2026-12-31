@@ -1,0 +1,462 @@
+{
+  "geode": "6.2.0",
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "laithseeed.runflow",
+  "name": "RUNFLOW",
+  "version": "v1.0.0",
+  "developer": "laithseeed",
+  "description": "An intelligent Geometry Dash companion. Track progress, analyse performance, review sessions, practise smarter and unlock achievements, all in a premium dashboard.",
+  "repository": "https://github.com/laithseeed-hash/RUNFLOW",
+  "issues": {
+    "info": "Report bugs or ideas on the GitHub repository.",
+    "url": "https://github.com/laithseeed-hash/RUNFLOW/issues"
+  },
+  "tags": [
+    "interface",
+    "offline",
+    "utility",
+    "performance"
+  ],
+  "resources": {
+    "files": [
+      "resources/*.fnt",
+      "resources/*.png",
+      "resources/icons/*.png"
+    ]
+  },
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "name": "General: Enable RUNFLOW",
+      "description": "Turn all tracking, notifications and the overlay on or off. Your saved data is kept.",
+      "default": true
+    },
+    "launch-open-dashboard": {
+      "type": "bool",
+      "name": "General: Open dashboard on launch",
+      "description": "Open the RUNFLOW dashboard automatically when the main menu loads.",
+      "default": false
+    },
+    "default-menu": {
+      "type": "string",
+      "name": "General: Default menu",
+      "description": "Which page the dashboard opens on.",
+      "default": "home",
+      "one-of": [
+        "home",
+        "statistics",
+        "activity",
+        "customize",
+        "settings"
+      ]
+    },
+    "ui-scale": {
+      "type": "int",
+      "name": "General: Interface scale",
+      "description": "Size of the RUNFLOW interface in percent.",
+      "default": 100,
+      "min": 70,
+      "max": 130
+    },
+    "theme": {
+      "type": "string",
+      "name": "Appearance: Theme",
+      "description": "Dark or light interface colours.",
+      "default": "dark",
+      "one-of": [
+        "dark",
+        "light"
+      ]
+    },
+    "accent": {
+      "type": "string",
+      "name": "Appearance: Accent colour",
+      "description": "Highlight colour used across the interface. Some accents unlock through achievements.",
+      "default": "flow",
+      "one-of": [
+        "flow",
+        "ocean",
+        "emerald",
+        "rose",
+        "sunset",
+        "gold",
+        "ember",
+        "aurora",
+        "platinum"
+      ]
+    },
+    "background-style": {
+      "type": "string",
+      "name": "Appearance: Background style",
+      "description": "How panels and the window backdrop are drawn.",
+      "default": "gradient",
+      "one-of": [
+        "solid",
+        "gradient",
+        "glass"
+      ]
+    },
+    "panel-opacity": {
+      "type": "int",
+      "name": "Appearance: Interface transparency",
+      "description": "Opacity of RUNFLOW panels in percent (lower is more transparent).",
+      "default": 94,
+      "min": 60,
+      "max": 100
+    },
+    "corners": {
+      "type": "string",
+      "name": "Appearance: Rounded corners",
+      "description": "Corner radius style for panels, cards and buttons.",
+      "default": "rounded",
+      "one-of": [
+        "sharp",
+        "rounded",
+        "soft"
+      ]
+    },
+    "compact-mode": {
+      "type": "bool",
+      "name": "Appearance: Compact interface",
+      "description": "Reduce spacing and paddings to fit more content on screen.",
+      "default": false
+    },
+    "icon-style": {
+      "type": "string",
+      "name": "Appearance: Icon style",
+      "description": "Tint used for interface icons.",
+      "default": "accent",
+      "one-of": [
+        "accent",
+        "mono",
+        "soft"
+      ]
+    },
+    "typography": {
+      "type": "string",
+      "name": "Appearance: Typography",
+      "description": "Text sizing across RUNFLOW menus.",
+      "default": "standard",
+      "one-of": [
+        "compact",
+        "standard",
+        "large"
+      ]
+    },
+    "animations-enabled": {
+      "type": "bool",
+      "name": "Animations: Enable animations",
+      "description": "Master switch for RUNFLOW animations.",
+      "default": true
+    },
+    "animation-speed": {
+      "type": "int",
+      "name": "Animations: Animation speed",
+      "description": "Speed of RUNFLOW animations in percent.",
+      "default": 100,
+      "min": 50,
+      "max": 150
+    },
+    "menu-transitions": {
+      "type": "bool",
+      "name": "Animations: Menu transitions",
+      "description": "Animate page changes inside the dashboard.",
+      "default": true
+    },
+    "panel-transitions": {
+      "type": "bool",
+      "name": "Animations: Panel transitions",
+      "description": "Animate opening panels and popups.",
+      "default": true
+    },
+    "hover-effects": {
+      "type": "bool",
+      "name": "Animations: Hover and press effects",
+      "description": "Highlight buttons when hovered or pressed.",
+      "default": true
+    },
+    "notification-animations": {
+      "type": "bool",
+      "name": "Animations: Notification animations",
+      "description": "Animate in-game notifications when they appear.",
+      "default": true
+    },
+    "reduced-motion": {
+      "type": "bool",
+      "name": "Animations: Reduced motion",
+      "description": "Use minimal motion. Overrides the other animation settings.",
+      "default": false
+    },
+    "track-attempts": {
+      "type": "bool",
+      "name": "Gameplay: Automatic attempt tracking",
+      "description": "Count every attempt in normal and practice mode.",
+      "default": true
+    },
+    "track-progress": {
+      "type": "bool",
+      "name": "Gameplay: Automatic progress tracking",
+      "description": "Record personal bests, milestones and progress history.",
+      "default": true
+    },
+    "pb-notifications": {
+      "type": "bool",
+      "name": "Gameplay: Personal best notifications",
+      "description": "Show a notification when you beat a personal best.",
+      "default": true
+    },
+    "track-sessions": {
+      "type": "bool",
+      "name": "Gameplay: Session tracking",
+      "description": "Group attempts into sessions and keep session history.",
+      "default": true
+    },
+    "track-practice": {
+      "type": "bool",
+      "name": "Gameplay: Practice tracking",
+      "description": "Track practice attempts, practice bests and checkpoints.",
+      "default": true
+    },
+    "collect-stats": {
+      "type": "bool",
+      "name": "Gameplay: Statistics collection",
+      "description": "Save new gameplay data to your profile. Turn off to browse existing data without collecting more.",
+      "default": true
+    },
+    "overlay-in-gameplay": {
+      "type": "bool",
+      "name": "Gameplay: Gameplay overlay",
+      "description": "Show the RUNFLOW overlay while you play.",
+      "default": true
+    },
+    "overlay-enabled": {
+      "type": "bool",
+      "name": "Overlay: Enable overlay",
+      "description": "Master switch for the in-game overlay.",
+      "default": true
+    },
+    "overlay-position": {
+      "type": "string",
+      "name": "Overlay: Overlay position",
+      "description": "Where the overlay sits on screen.",
+      "default": "top-left",
+      "one-of": [
+        "top-left",
+        "top-right",
+        "top-center",
+        "bottom-left",
+        "bottom-right"
+      ]
+    },
+    "overlay-scale": {
+      "type": "int",
+      "name": "Overlay: Overlay scale",
+      "description": "Size of the overlay in percent.",
+      "default": 100,
+      "min": 70,
+      "max": 130
+    },
+    "overlay-opacity": {
+      "type": "int",
+      "name": "Overlay: Overlay transparency",
+      "description": "Opacity of the overlay in percent.",
+      "default": 88,
+      "min": 30,
+      "max": 100
+    },
+    "overlay-show-level": {
+      "type": "bool",
+      "name": "Overlay: Show level name",
+      "description": "Show the level name in the overlay.",
+      "default": true
+    },
+    "overlay-show-pb": {
+      "type": "bool",
+      "name": "Overlay: Show personal best",
+      "description": "Show your personal best for the level.",
+      "default": true
+    },
+    "overlay-show-session": {
+      "type": "bool",
+      "name": "Overlay: Show session stats",
+      "description": "Show session best and attempt count.",
+      "default": true
+    },
+    "overlay-show-consistency": {
+      "type": "bool",
+      "name": "Overlay: Show consistency",
+      "description": "Show the live consistency score.",
+      "default": true
+    },
+    "overlay-show-practice": {
+      "type": "bool",
+      "name": "Overlay: Show practice info",
+      "description": "Show practice mode status and practice best.",
+      "default": true
+    },
+    "overlay-hide-in-play": {
+      "type": "bool",
+      "name": "Overlay: Auto-hide while playing",
+      "description": "Hide the overlay while actively playing. It appears again when you pause.",
+      "default": false
+    },
+    "overlay-hide-in-menus": {
+      "type": "bool",
+      "name": "Overlay: Auto-hide in menus",
+      "description": "Hide the overlay while the pause menu is open.",
+      "default": false
+    },
+    "history-max-sessions": {
+      "type": "int",
+      "name": "Statistics: Sessions to keep",
+      "description": "How many past sessions are stored.",
+      "default": 200,
+      "min": 50,
+      "max": 500
+    },
+    "history-max-days": {
+      "type": "int",
+      "name": "Statistics: Days of history to keep",
+      "description": "How many days of daily statistics are stored.",
+      "default": 180,
+      "min": 30,
+      "max": 365
+    },
+    "session-comparisons": {
+      "type": "bool",
+      "name": "Statistics: Session comparisons",
+      "description": "Compare sessions with the previous session on the same level.",
+      "default": true
+    },
+    "graph-style": {
+      "type": "string",
+      "name": "Statistics: Graph style",
+      "description": "How the progress graph is drawn.",
+      "default": "area",
+      "one-of": [
+        "area",
+        "line"
+      ]
+    },
+    "stats-include-practice": {
+      "type": "bool",
+      "name": "Statistics: Include practice in statistics",
+      "description": "Include practice attempts in charts and totals.",
+      "default": true
+    },
+    "notifications-enabled": {
+      "type": "bool",
+      "name": "Notifications: Enable notifications",
+      "description": "Show RUNFLOW notifications for bests, milestones and achievements.",
+      "default": true
+    },
+    "notification-position": {
+      "type": "string",
+      "name": "Notifications: Notification position",
+      "description": "Where notifications appear on screen.",
+      "default": "top-right",
+      "one-of": [
+        "top-right",
+        "top-left",
+        "top-center",
+        "bottom-left",
+        "bottom-right"
+      ]
+    },
+    "notification-duration": {
+      "type": "int",
+      "name": "Notifications: Notification duration",
+      "description": "How long a notification stays on screen in seconds.",
+      "default": 4,
+      "min": 2,
+      "max": 8
+    },
+    "milestone-notifications": {
+      "type": "bool",
+      "name": "Notifications: Milestone notifications",
+      "description": "Notify when you reach 10%, 20% ... 90% for the first time.",
+      "default": true
+    },
+    "achievement-notifications": {
+      "type": "bool",
+      "name": "Notifications: Achievement notifications",
+      "description": "Notify when you unlock a RUNFLOW achievement.",
+      "default": true
+    },
+    "completion-notifications": {
+      "type": "bool",
+      "name": "Notifications: Completion notifications",
+      "description": "Notify when you complete a level for the first time.",
+      "default": true
+    },
+    "goal-notifications": {
+      "type": "bool",
+      "name": "Notifications: Goal notifications",
+      "description": "Notify when a personal goal is reached.",
+      "default": true
+    },
+    "notification-sound": {
+      "type": "bool",
+      "name": "Notifications: Notification sounds",
+      "description": "Play a sound effect with notifications.",
+      "default": true
+    },
+    "lightweight-mode": {
+      "type": "bool",
+      "name": "Performance: Lightweight rendering",
+      "description": "Simpler charts and panels with fewer nodes and no shadows.",
+      "default": false
+    },
+    "reduce-effects": {
+      "type": "bool",
+      "name": "Performance: Reduce visual effects",
+      "description": "Turn off glow, gradients and glass effects.",
+      "default": false
+    },
+    "update-frequency": {
+      "type": "string",
+      "name": "Performance: Overlay update frequency",
+      "description": "How often the overlay refreshes while playing.",
+      "default": "normal",
+      "one-of": [
+        "low",
+        "normal",
+        "high"
+      ]
+    },
+    "autosave-mode": {
+      "type": "string",
+      "name": "Performance: Autosave timing",
+      "description": "When RUNFLOW writes your profile to disk.",
+      "default": "balanced",
+      "one-of": [
+        "instant",
+        "balanced",
+        "lazy"
+      ]
+    },
+    "overlay-lite": {
+      "type": "bool",
+      "name": "Performance: Performance overlay mode",
+      "description": "Compact overlay that only shows your best and session best.",
+      "default": false
+    },
+    "debug-info": {
+      "type": "bool",
+      "name": "Advanced: Show debug information",
+      "description": "Show diagnostic details on the Advanced settings page.",
+      "default": false
+    },
+    "debug-logging": {
+      "type": "bool",
+      "name": "Advanced: Debug logging",
+      "description": "Write detailed RUNFLOW events to the Geode log.",
+      "default": false
+    }
+  }
+}
