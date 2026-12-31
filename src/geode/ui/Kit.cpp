@@ -130,7 +130,7 @@ CCNode* divider(CCSize size) {
 
 CCSprite* icon(std::string const& name, float sizePx, rf::Rgb color, int alpha) {
     if (name.empty()) return nullptr;
-    auto* spr = CCSprite::create(resPath("icons/rf_" + name + ".png").c_str());
+    auto* spr = CCSprite::create(resPath("rf_" + name + ".png").c_str());
     if (!spr) return nullptr;
     spr->setScale(sizePx / 64.0f);
     spr->setColor(c3(color));
