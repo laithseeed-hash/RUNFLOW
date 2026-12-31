@@ -220,7 +220,7 @@ CCMenuItemSpriteExtra* button(CCMenu* menu, std::string const& text, Btn style, 
         if (onClick) onClick();
     });
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
-    if (item) item->useAnimationType(runtime().cfg().b("hover-effects") ? MenuAnimationType::Scale : MenuAnimationType::Move);
+    if (item) item->useAnimationType(MenuAnimationType::Scale);
 #endif
     if (menu) menu->addChild(item);
     return item;
@@ -247,7 +247,7 @@ CCMenuItemSpriteExtra* iconButton(CCMenu* menu, std::string const& iconName, flo
         if (onClick) onClick();
     });
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
-    if (item) item->useAnimationType(runtime().cfg().b("hover-effects") ? MenuAnimationType::Scale : MenuAnimationType::Move);
+    if (item) item->useAnimationType(MenuAnimationType::Scale);
 #endif
     if (menu) menu->addChild(item);
     return item;
@@ -286,7 +286,7 @@ CCMenuItemSpriteExtra* toggleSwitch(CCMenu* menu, bool initial, std::function<vo
             if (onChange) onChange(*state);
         });
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
-    if (item) item->useAnimationType(runtime().cfg().b("hover-effects") ? MenuAnimationType::Scale : MenuAnimationType::Move);
+    if (item) item->useAnimationType(MenuAnimationType::Scale);
 #endif
     if (menu) menu->addChild(item);
     return item;
@@ -341,7 +341,7 @@ CCMenuItemSpriteExtra* chipCycler(CCMenu* menu, std::vector<std::string> options
             if (onChange) onChange(options[static_cast<size_t>(*state)]);
         });
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
-    if (item) item->useAnimationType(runtime().cfg().b("hover-effects") ? MenuAnimationType::Scale : MenuAnimationType::Move);
+    if (item) item->useAnimationType(MenuAnimationType::Scale);
 #endif
     if (menu) menu->addChild(item);
     return item;

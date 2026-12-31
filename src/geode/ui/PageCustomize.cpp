@@ -118,7 +118,7 @@ CCNode* makeThemeCard(bool darkMode, float w, float h, bool selected, std::funct
         if (onClick) onClick();
     });
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
-    if (item) item->useAnimationType(runtime().cfg().b("hover-effects") ? MenuAnimationType::Scale : MenuAnimationType::Move);
+    if (item) item->useAnimationType(MenuAnimationType::Scale);
 #endif
     return item;
 }
@@ -308,7 +308,7 @@ void buildCustomizePage(CCNode* page, PageHost host) {
             });
             if (item) {
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
-                item->useAnimationType(cfg.b("hover-effects") ? MenuAnimationType::Scale : MenuAnimationType::Move);
+                item->useAnimationType(MenuAnimationType::Scale);
 #endif
                 item->setPosition({sx + static_cast<float>(&a - accs.data()) * step, sy});
                 menu->addChild(item);
