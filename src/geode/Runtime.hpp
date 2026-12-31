@@ -83,9 +83,11 @@ private:
     ui::RunflowHud* m_hud = nullptr;
     std::string m_currentKey;
     std::string m_status = "Not loaded";
+    std::string m_lastPerformancePreset;
 
     void loadProfile();
     void applyOptions();
+    void applyPerformancePreset(std::string const& preset);
     void dispatch(std::vector<rf::Event>&& events);
 };
 

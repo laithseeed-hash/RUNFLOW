@@ -406,6 +406,18 @@
       "description": "Play a sound effect with notifications.",
       "default": true
     },
+    "performance-preset": {
+      "type": "string",
+      "name": "Performance: Performance preset",
+      "description": "Apply a group of performance settings at once.",
+      "default": "auto",
+      "one-of": [
+        "auto",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
     "lightweight-mode": {
       "type": "bool",
       "name": "Performance: Lightweight rendering",

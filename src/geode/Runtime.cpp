@@ -65,6 +65,7 @@ std::string Runtime::backupPath() const {
 void Runtime::init() {
     if (m_initialized) return;
     m_cfg.reload();
+    m_lastPerformancePreset = m_cfg.s("performance-preset");
     loadProfile();
     applyOptions();
     m_initialized = true;
@@ -83,6 +84,35 @@ void Runtime::applyOptions() {
     o.trackSessions = m_cfg.b("track-sessions");
     o.trackPractice = m_cfg.b("track-practice");
     o.collectStats = m_cfg.b("collect-stats");
+}
+
+void Runtime::applyPerformancePreset(std::string const& preset) {
+    if (preset == "low") {
+        m_cfg.setBool("lightweight-mode", true);
+        m_cfg.setBool("reduce-effects", true);
+        m_cfg.setString("update-frequency", "low");
+        m_cfg.setBool("overlay-lite", true);
+        m_cfg.setBool("animations-enabled", false);
+    } else if (preset == "medium") {
+        m_cfg.setBool("lightweight-mode", false);
+        m_cfg.setBool("reduce-effects", false);
+        m_cfg.setString("update-frequency", "normal");
+        m_cfg.setBool("overlay-lite", false);
+        m_cfg.setBool("animations-enabled", true);
+    } else if (preset == "high") {
+        m_cfg.setBool("lightweight-mode", false);
+        m_cfg.setBool("reduce-effects", false);
+        m_cfg.setString("update-frequency", "high");
+        m_cfg.setBool("overlay-lite", false);
+        m_cfg.setBool("animations-enabled", true);
+    } else if (preset == "auto") {
+#if defined(GEODE_IS_ANDROID)
+        applyPerformancePreset("medium");
+#else
+        applyPerformancePreset("high");
+#endif
+        m_lastPerformancePreset = "auto";
+    }
 }
 
 rf::Palette Runtime::palette() const {
@@ -280,6 +310,11 @@ void Runtime::detachHud(ui::RunflowHud* hud) {
 
 void Runtime::onSettingsChanged() {
     reloadConfig();
+    auto preset = m_cfg.s("performance-preset");
+    if (preset != m_lastPerformancePreset) {
+        m_lastPerformancePreset = preset;
+        applyPerformancePreset(preset);
+    }
     // retention limits may have shrunk: apply them right away
     m_store.prune(m_cfg.i("history-max-sessions"), m_cfg.i("history-max-days"));
     if (m_initialized) markDirty();

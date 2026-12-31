@@ -119,6 +119,7 @@ std::vector<SettingDef> buildDefs() {
     t("goal-notifications", NO, "Goal notifications", "Notify when a personal goal is reached.", true);
     t("notification-sound", NO, "Notification sounds", "Play a sound effect with notifications.", true);
 
+    ch("performance-preset", PF, "Performance preset", "Apply a group of performance settings at once.", "auto", {"auto", "low", "medium", "high"});
     t("lightweight-mode", PF, "Lightweight rendering", "Simpler charts and panels with fewer nodes and no shadows.", false);
     t("reduce-effects", PF, "Reduce visual effects", "Turn off glow, gradients and glass effects.", false);
     ch("update-frequency", PF, "Overlay update frequency", "How often the overlay refreshes while playing.", "normal", {"low", "normal", "high"});
