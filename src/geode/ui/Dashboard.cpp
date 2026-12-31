@@ -411,6 +411,9 @@ void openDashboard(std::string const& page) {
     if (auto* d = Dashboard::create(page)) {
         g_open = d;
         d->show();
+        if (rt.cfg().b("debug-info")) {
+            log::info("RUNFLOW self-check: dashboard opened (page: {})", page);
+        }
     }
 }
 

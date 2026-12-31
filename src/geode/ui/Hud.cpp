@@ -100,6 +100,9 @@ bool RunflowHud::init(PlayLayer* play) {
     double interval = runtime().cfg().tickInterval();
     this->schedule(schedule_selector(RunflowHud::tick), static_cast<float>(interval));
     refreshOverlay();
+    if (runtime().cfg().b("debug-info")) {
+        log::info("RUNFLOW self-check: HUD initialized (overlay built, tick {:.2f}s)", interval);
+    }
     return true;
 }
 
