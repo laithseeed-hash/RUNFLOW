@@ -107,9 +107,17 @@ void Runtime::applyPerformancePreset(std::string const& preset) {
         m_cfg.setBool("animations-enabled", true);
     } else if (preset == "auto") {
 #if defined(GEODE_IS_ANDROID)
-        applyPerformancePreset("medium");
+        m_cfg.setBool("lightweight-mode", true);
+        m_cfg.setBool("reduce-effects", true);
+        m_cfg.setString("update-frequency", "normal");
+        m_cfg.setBool("overlay-lite", false);
+        m_cfg.setBool("animations-enabled", true);
 #else
-        applyPerformancePreset("high");
+        m_cfg.setBool("lightweight-mode", false);
+        m_cfg.setBool("reduce-effects", false);
+        m_cfg.setString("update-frequency", "high");
+        m_cfg.setBool("overlay-lite", false);
+        m_cfg.setBool("animations-enabled", true);
 #endif
         m_lastPerformancePreset = "auto";
     }
